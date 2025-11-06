@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Birthday Girl Special ❤️</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #f9a8d4, #f3e8ff);
+}
+#app { position: relative; width: 100%; min-height: 100vh; }
+.step {
+  position: relative;
+  max-width: 800px;
+  margin: 100px auto;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.step.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+.btn {
+  background: linear-gradient(135deg, #ec4899, #f43f5e);
+  color: white; border: none; padding: 12px 24px; border-radius: 50px;
+  font-weight: 600; cursor: pointer; margin-top: 20px;
+  box-shadow: 0 4px 15px rgba(236,72,153,0.3);
+  transition: all 0.3s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(236,72,153,0.4); }
+.text-gradient {
+  background: linear-gradient(135deg, #ec4899, #f43f5e, #f59e0b);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.emoji { font-size: 3rem; margin-bottom: 20px; }
+.reason-card {
+  background: white; border-radius: 15px; padding: 20px; margin: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: all 0.3s ease;
+}
+.reason-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+#canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+#progress-container {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  width: 80%; max-width: 400px; height: 6px; background: rgba(255,255,255,0.3);
+  border-radius: 3px; z-index: 100;
+}
+#progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg,#ec4899,#f43f5e); border-radius: 3px; transition: width 0.5s ease; }
+
+/* Gallery styling */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+.gallery-item:hover { transform: scale(1.03); }
+.gallery-item img, .gallery-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.caption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.4);
+  color: white;
+  text-align: center;
+  font-size: 1rem;
+  padding: 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gallery-item:hover .caption { opacity: 1; }
+</style>
+</head>
+
+<body>
+<div id="app">
+  <div id="canvas-container"></div>
+
+  <div id="progress-container"><div id="progress-bar"></div></div>
+
+  <div id="content" class="relative z-10">
+    <!-- Step 1 -->
+    <div class="step active" id="step1">
+      <div class="emoji">❤️</div>
+      <h1 class="text-4xl md:text-5xl font-bold mb-6 text-gradient">Hey Princess</h1>
+      <p class="text-xl text-gray-700 mb-8">I made something special for you...</p>
+      <button class="btn" id="start-btn">Agadi hera hai</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step" id="step2">
+      <div class="emoji">🎉</div>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gradient">Happy Birthday!</h2>
+      <p class="text-lg text-gray-700 mb-6">
+        On your special day, know how amazing you are j garchau ramrai gara prove yourself who you are ani i will always miss you timiley miss garepani nagarey pani just be happy love you soooo much will always miss you dalle.
+      </p>
+      <button class="btn" id="next-btn-2">What makes you special?</button>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step" id="step3">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8 text-gradient">Here's why you're incredible</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div class="reason-card"><div class="emoji">✨</div><h3 class="text-xl font-bold mb-2 text-pink-600">Your Kindness</h3><p class="text-gray-700">You care deeply for others and that makes the world better.</p></div>
+        <div class="reason-card"><div class="emoji">😊</div><h3 class="text-xl font-bold mb-2 text-pink-600">Your Smile</h3><p class="text-gray-700">It lights up every room and stays in my mind all day.</p></div>
+        <div class="reason-card"><div class="emoji">🌟</div><h3 class="text-xl font-bold mb-2 text-pink-600">Your Spirit</h3><p class="text-gray-700">Your energy and joy make life brighter.</p></div>
+      </div>
+      <button class="btn" id="next-btn-3">A Little Surprise</button>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step" id="step4">
+      <div class="emoji">📸</div>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gradient">Remember When...</h2>
+      <div class="bg-gradient-to-r from-pink-200 to-rose-200 rounded-xl p-8 mb-8 flex flex-col justify-center items-center">
+        <img src="images/pic1.JPG" class="rounded-xl shadow-lg" alt="Memory" />
+        <p class="text-lg text-gray-700 italic mt-2">(Our favorite memory together)</p>
+      </div>
+      <p class="text-lg text-gray-700 mb-6">Every moment with you was my best memory in my life you are the special one in whole world for me ani galti merai thiyo sorry for that haina i hope you will forgive me .</p>
+      <button class="btn" id="next-btn-4">One Last Thing</button>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step" id="step5">
+      <div class="emoji">🎂</div>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gradient">My Birthday Wish For You</h2>
+      <p class="text-lg text-gray-700 mb-8">
+        May your year be filled with joy, laughter, and dreams come true. again happpppppyyyy birthday dalllleeee mood bigrina sakcha but i will be always waiting ani i wish you will come back in my life again ma dherai change bhaisakey hamro yetro time samma kura na bhayera again happppyy birthdayyy dallleee.
+      </p>
+      <p class="text-xl font-semibold text-pink-600 mb-8">
+        Happy Birthday, my musii, dallle will always miss you❤️
+      </p>
+      <button class="btn" id="confetti-btn">Celebrate!</button>
+      <p class="mt-8 text-gray-500">Made with ❤️ just for you</p>
+      <button class="btn mt-6" id="next-btn-5">View Memories 📷</button>
+    </div>
+
+    <!-- Step 6: Memories Gallery -->
+    <div class="step" id="step6">
+      <div class="emoji">💞</div>
+      <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gradient">Our Memories Together</h2>
+      <div class="gallery-grid mb-8">
+        <!-- Photo placeholders -->
+        <div class="gallery-item"><img loading="lazy" src="images/pic2.JPG" alt="Memory 1"/><div class="caption">That laugh I’ll never forget</div></div>
+        <div class="gallery-item"><img loading="lazy" src="images/pic3.JPG" alt="Memory 2"/><div class="caption">Your brightest smile</div></div>
+        <div class="gallery-item"><img loading="lazy" src="images/pic4.JPG" alt="Memory 3"/><div class="caption">Our sunset talks</div></div>
+        <div class="gallery-item"><img loading="lazy" src="images/pic5.JPG" alt="Memory 4"/><div class="caption">Dancing in the rain</div></div>
+        <div class="gallery-item"><img loading="lazy" src="images/pic1.JPG" alt="Memory 5"/><div class="caption">Our little adventures</div></div>
+
+        <!-- Video placeholders -->
+        <div class="gallery-item"><video loading="lazy" controls muted poster="https://source.unsplash.com/400x300/?fireworks"><source src="images/IMG_2409.MOV" type="video/mp4"/></video><div class="caption">Fireworks & laughter</div></div>
+        <div class="gallery-item"><video loading="lazy" controls muted poster="https://source.unsplash.com/400x300/?birthday,candle"><source src="images/IMG_9118.MOV" type="video/mp4"/></video><div class="caption">A wish for you</div></div>
+      </div>
+      <p class="text-lg text-gray-700 italic mb-6">Every picture, every clip — a heartbeat from the past that still glows in my mind.</p>
+      <button class="btn" id="replay-btn">Replay Surprise 🔁</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Three.js floating hearts background
+const container = document.getElementById('canvas-container');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+container.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.z = 30;
+const heartShape = new THREE.Shape();
+heartShape.moveTo(0, 0);
+heartShape.bezierCurveTo(0, 0, 0, 0, 0, 0);
+heartShape.bezierCurveTo(-1, 0, -1, 1.5, 0, 2.5);
+heartShape.bezierCurveTo(1, 1.5, 1, 0, 0, 0);
+const extrudeSettings = { depth: 0.3, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.1, bevelThickness: 0.1 };
+const heartGeometry = new THREE.ExtrudeGeometry(heartShape, extrudeSettings);
+const hearts = [];
+for (let i = 0; i < 20; i++) {
+  const material = new THREE.MeshPhongMaterial({ color: 0xff6b81, transparent: true, opacity: 0.9 });
+  const heart = new THREE.Mesh(heartGeometry, material);
+  heart.position.x = (Math.random() - 0.5) * 40;
+  heart.position.y = (Math.random() - 0.5) * 40;
+  heart.position.z = (Math.random() - 0.5) * 40;
+  heart.scale.setScalar(Math.random() * 0.6 + 0.4);
+  heart.userData = { speedY: 0.002 + Math.random() * 0.002 };
+  scene.add(heart);
+  hearts.push(heart);
+}
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+const light = new THREE.DirectionalLight(0xffffff, 1);
+light.position.set(5,5,5); scene.add(light);
+function animate() {
+  requestAnimationFrame(animate);
+  hearts.forEach(h => { h.rotation.y += 0.01; h.position.y += h.userData.speedY; if (h.position.y > 20) h.position.y = -20; });
+  renderer.render(scene, camera);
+}
+animate();
+window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+
+// Step navigation logic
+let currentStep = 1; const totalSteps = 6;
+function updateProgressBar() {
+  const progress = ((currentStep - 1)/(totalSteps-1))*100;
+  document.getElementById('progress-bar').style.width = progress + '%';
+}
+function showStep(num) {
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step'+num).classList.add('active');
+  updateProgressBar();
+}
+updateProgressBar();
+
+// Button actions
+document.getElementById('start-btn').onclick=()=>{currentStep=2;showStep(2);};
+document.getElementById('next-btn-2').onclick=()=>{currentStep=3;showStep(3);};
+document.getElementById('next-btn-3').onclick=()=>{currentStep=4;showStep(4);};
+document.getElementById('next-btn-4').onclick=()=>{currentStep=5;showStep(5);};
+document.getElementById('next-btn-5').onclick=()=>{currentStep=6;showStep(6);};
+document.getElementById('replay-btn').onclick=()=>{currentStep=1;showStep(1);};
+
+// Confetti celebration
+document.getElementById('confetti-btn').onclick=()=>{
+  confetti({particleCount:150,spread:70,origin:{y:0.6},colors:['#ff69b4','#ff1493','#ffc0cb']});
+  setTimeout(()=>{confetti({particleCount:50,spread:60,origin:{y:0.5},shapes:['heart'],colors:['#ff0000','#ff69b4']});},300);
+};
+</script>
+</body>
+</html>
